@@ -155,7 +155,7 @@ parse_glb_from_file :: (path: string) -> error: string, json: string, binary: []
                 header.length,
             );
 
-            binary = NewArray(second_chunk_header.length, u8, initialized = false);
+            binary = NewArray(second_chunk_header.length, u8, initialize = false);
             ok = file_read(file, binary.data, binary.count);
             if !ok {
                 array_free(binary);

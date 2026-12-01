@@ -124,8 +124,8 @@ Audio_Player :: #import "Audio_Player";
 #load "entity.jai";
 #load "entities/cube.jai";
 #load "entities/mech.jai";
-#load "entities/sourceless_spot_light.jai";
 #load "entities/enemy_cube.jai";
+#load "entities/terrain.jai";
 
 #if DEVELOPER {
     #load "developer/editor.jai";
@@ -134,8 +134,12 @@ Audio_Player :: #import "Audio_Player";
 
 load_level_1 :: () {
     game.directional_light = {
-        color = { 1, 1, 1 },
-        direction = { 0, -1, -1 },
+        color = {
+            58.0 / 255,
+            58.0 / 255,
+            58.0 / 255,
+        },
+        direction = { -0.5, -1, -2 },
     };
     game.renderer.clear_color = { 0, 0, 0, 1 };
     game.renderer.shadow_distance = 10;
@@ -147,32 +151,11 @@ load_level_1 :: () {
     );
     game.conductor.track = asset_manager_get_audio(game.asset_manager, track_handle);
 
-    spawn_entity(
-        *game.entity_manager,
-        Cube.{
-            name = "Floor",
-            scale = { 100, 0.01, 100 },
-            position = { 0, -2, 0 },
-        },
-    );
-
-    spawn_entity(
-        *game.entity_manager,
-        Cube.{
-            name = "Building",
-            scale = { 1, 1, 1 },
-            position = { 3, -2, 0 },
-        },
-    );
-
-    spawn_entity(
-        *game.entity_manager,
-        Sourceless_Spot_Light.{
-            name = "Light",
-        },
-    );
-
     spawn_entity(*game.entity_manager, Mech.{});
+
+    spawn_entity(*game.entity_manager, Terrain.{
+        position = {0, -1, -18},
+    });
 }
 
 process_input :: () {
@@ -241,12 +224,6 @@ render :: () {
             entity.tint,
             entity.animation_player.pose,
         );
-    }
-
-    for *ssl: game.entity_manager.storage._Sourceless_Spot_Light {
-        ssl.params.position = ssl.position;
-
-        Renderer.draw_spot_light(*game.renderer, ssl.params);
     }
 
     error = Renderer.draw_directional_light(

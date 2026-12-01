@@ -4,4 +4,6 @@ Enemy_Cube :: struct {
     tint = { 0, 0, 1, 1 };
 
     scale = { 0.5, 0.5, 0.5 };
+
+    model_path = "../../Models/cube.glb";
 }
