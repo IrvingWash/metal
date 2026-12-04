@@ -17,11 +17,11 @@ create_tonemap_pass :: (
     color_attachment_format:     VK.Format,
     color_hdr_target_image_view: VK.Image_View,
 ) -> error: string, Tonemap_Pass {
-    ERROR_IF_ERROR :: () #expand {
-        if `error {
-            `return
-                `error,
-                `tonemap_pass;
+    ERROR_IF_ERROR :: (c1 := #scope_caller) #expand {
+        if c1.error {
+            return,invoker
+                c1.error,
+                c1.tonemap_pass;
         }
     }
 
@@ -219,13 +219,13 @@ create_tonemap_pass_descriptor_sets :: (device: VK.Device) -> error: string,
     VK.Descriptor_Set_Layout,
     VK.Descriptor_Set
 {
-    ERROR_IF_NOT_SUCCESS :: (format: string, args: ..Any) #expand {
-        if `result != .SUCCESS {
-            `return
+    ERROR_IF_NOT_SUCCESS :: (format: string, args: ..Any, c1 := #scope_caller) #expand {
+        if c1.result != .SUCCESS {
+            return,invoker
                 tprint(format, ..args),
-                `descriptor_pool,
-                `descriptor_set_layout,
-                `descriptor_set;
+                c1.descriptor_pool,
+                c1.descriptor_set_layout,
+                c1.descriptor_set;
         }
     }
 
@@ -294,21 +294,21 @@ create_tonemap_pipeline :: (
     color_attachment_format: VK.Format,
     descriptor_set_layout:   VK.Descriptor_Set_Layout,
 ) -> error: string, VK.Pipeline_Layout, VK.Pipeline {
-    ERROR_IF_NOT_SUCCESS :: (format: string, args: ..Any) #expand {
-        if `result != .SUCCESS {
-            `return
+    ERROR_IF_NOT_SUCCESS :: (format: string, args: ..Any, c1 := #scope_caller) #expand {
+        if c1.result != .SUCCESS {
+            return,invoker
                 tprint(format, ..args),
-                `pipeline_layout,
-                `pipeline;
+                c1.pipeline_layout,
+                c1.pipeline;
         }
     }
 
-    ERROR_IF_ERROR :: () #expand {
-        if `error {
-            `return
-                `error,
-                `pipeline_layout,
-                `pipeline;
+    ERROR_IF_ERROR :: (c1 := #scope_caller) #expand {
+        if c1.error {
+            return,invoker
+                c1.error,
+                c1.pipeline_layout,
+                c1.pipeline;
         }
     }
 

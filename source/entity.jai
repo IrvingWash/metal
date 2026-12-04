@@ -20,7 +20,7 @@ Entity :: struct {
 
 Entity_Token :: struct {
     id: u64;
-    locator: Bucket_Locator;
+    locator: Bucket_Locator = { slot_index = -1 };
 }
 
 Entity_Flags :: enum_flags {

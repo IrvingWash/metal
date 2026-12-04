@@ -196,7 +196,7 @@ Chunk_Type :: enum u32 {
 
 RETURN_EMPTY_IF :: (condition: bool, format: string, args: ..Any) #expand {
     if condition {
-        `return
+        return,invoker
             tprint(format, ..args),
             "",
             .[];

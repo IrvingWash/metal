@@ -232,7 +232,7 @@ render :: () {
     );
     assert(!error, error);
 
-    #if DEBUG {
+    #if DEVELOPER {
         submit_debug_drawing();
     }
 
